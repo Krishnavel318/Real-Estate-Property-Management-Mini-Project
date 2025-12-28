@@ -1,0 +1,74 @@
+<template>
+    <lightning-card title="Property List">
+
+        <!-- FILTER SECTION (SINGLE LINE) -->
+        <div class="slds-p-around_medium slds-grid slds-gutters">
+
+            <div class="slds-col">
+                <lightning-input
+                    type="number"
+                    label="Min Rent"
+                    onchange={handleMinRent}>
+                </lightning-input>
+            </div>
+
+            <div class="slds-col">
+                <lightning-input
+                    type="number"
+                    label="Max Rent"
+                    onchange={handleMaxRent}>
+                </lightning-input>
+            </div>
+
+            <div class="slds-col">
+                <lightning-combobox
+                    label="Status"
+                    options={statusOptions}
+                    onchange={handleStatus}>
+                </lightning-combobox>
+            </div>
+
+            <div class="slds-col">
+                <lightning-combobox
+                    label="Furnishing Status"
+                    options={furnishingOptions}
+                    onchange={handleFurnishing}>
+                </lightning-combobox>
+            </div>
+
+            <div class="slds-col slds-align-bottom">
+                <lightning-button
+                    label="Apply Filters"
+                    onclick={applyFilters}>
+                </lightning-button>
+            </div>
+
+        </div>
+
+        <!-- PROPERTY TABLE -->
+        <div class="slds-p-around_medium">
+            <lightning-datatable
+                key-field="Id"
+                data={properties}
+                columns={columns}
+                hide-checkbox-column>
+            </lightning-datatable>
+        </div>
+
+        <!-- PAGINATION -->
+        <div class="slds-p-around_medium slds-align_absolute-center">
+            <lightning-button
+                label="Previous"
+                onclick={handlePrevious}
+                class="slds-m-right_small">
+            </lightning-button>
+
+            <lightning-button
+                label="Next"
+                onclick={handleNext}
+                class="slds-m-left_small">
+            </lightning-button>
+        </div>
+
+    </lightning-card>
+</template>
